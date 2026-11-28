@@ -1,0 +1,47 @@
+name: Pipeline QA Automatizado
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Ejecutar pruebas QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener código del proyecto
+        uses: actions/checkout@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar Chromium y dependencias
+        run: npx playwright install --with-deps chromium
+
+      - name: Ejecutar pruebas QA
+        run: npx playwright test
+
+      - name: Guardar reporte y evidencias
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: reporte-qa-playwright
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 15

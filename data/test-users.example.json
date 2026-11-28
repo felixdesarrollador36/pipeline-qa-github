@@ -1,0 +1,7 @@
+{
+  "validUser": {
+    "emailEnv": "MT_USER_EMAIL",
+    "passwordEnv": "MT_USER_PASSWORD"
+  },
+  "invalidPasswordExample": "wrong-password-for-negative-test"
+}

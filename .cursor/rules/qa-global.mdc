@@ -1,0 +1,14 @@
+---
+description: Reglas transversales del pipeline QA con seis agentes
+alwaysApply: true
+---
+
+# Pipeline QA — reglas globales
+
+- Respeta el orden: Business Analyst → Analyst → Designer → Automation → Executor → Reporter.
+- No avances de etapa sin entregable del agente anterior y **aprobación humana** en `docs/qa-pipeline.md`.
+- No inventes requisitos, resultados de prueba, defectos ni evidencias.
+- No expongas credenciales en código, docs ni chat; usa `.env` y `data/` sin secretos.
+- Ejecuta pruebas solo contra ambientes autorizados (p. ej. `BASE_URL` en `.env`).
+- Mantén trazabilidad en `docs/traceability-matrix.md` (req → caso → spec).
+- Cada rol hace solo su trabajo; deriva al skill/comando del agente correcto si la tarea no es tuya.

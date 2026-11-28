@@ -1,0 +1,14 @@
+---
+description: Formato de documentación QA en docs/
+globs: docs/**
+alwaysApply: false
+---
+
+# Documentación QA
+
+- Idioma: español en entregables bajo `docs/`.
+- Defectos: título, severidad, prioridad, pasos, esperado vs actual, evidencias con rutas reales.
+- Historias: `US-*` y criterios `AC-*` en `docs/requirements/user-stories.md`.
+- Casos de prueba: ID único, trazabilidad a `US`/`AC`, precondiciones, datos, pasos, resultado esperado.
+- Resultados de ejecución: basados en salida real de `npx playwright test`, no estimaciones.
+- Referencia artefactos: `playwright-report/`, `test-results/`, `screenshots/`.

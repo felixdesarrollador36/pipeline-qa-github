@@ -1,0 +1,15 @@
+---
+description: Playwright, POM y TypeScript para automatización QA
+globs: tests/**,pages/**,fixtures/**
+alwaysApply: false
+---
+
+# Automatización Playwright
+
+- Page Object Model en `pages/`; specs delgados en `tests/`.
+- Locators: `getByRole`, `getByTestId`, `getByPlaceholder`; evita XPath frágiles.
+- Sin `waitForTimeout`; usa auto-wait y `expect` con timeouts razonables.
+- Adjuntos al reporte: `testInfo.attach()`, nunca `page.attach()`.
+- Fixtures en `fixtures/` para datos y páginas reutilizables.
+- No modifiques el código de la aplicación bajo prueba para hacer pasar tests.
+- Screenshots/videos/traces según `playwright.config.ts`; no desactives diagnóstico para ocultar fallos.
